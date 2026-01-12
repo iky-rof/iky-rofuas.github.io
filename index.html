@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aspirasi Desa</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #2e7d32;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    .container {
+      max-width: 800px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #2e7d32;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #2e7d32;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #256428;
+    }
+    .aspirasi-list {
+      margin-top: 30px;
+    }
+    .aspirasi-item {
+      border-left: 4px solid #2e7d32;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #f9f9f9;
+    }
+    footer {
+      text-align: center;
+      padding: 10px;
+      background: #ddd;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Website Aspirasi Desa Rensing</h1>
+  <p>Sampaikan saran, kritik, dan laporan Anda untuk kemajuan Desa Rensing, Kecamatan Sakra Barat</p>
+</header>
+
+<div class="container">
+  <h2>Form Aspirasi Masyarakat Desa Rensing</h2>
+  <form id="aspirasiForm">
+    <label>Nama (boleh anonim)</label>
+    <input type="text" id="nama" placeholder="Nama Anda" />
+
+    <label>Jenis Aspirasi</label>
+    <select id="jenis">
+      <option>Saran</option>
+      <option>Kritik</option>
+      <option>Laporan</option>
+    </select>
+
+    <label>Isi Aspirasi</label>
+    <textarea id="isi" rows="5" placeholder="Tuliskan aspirasi Anda..."></textarea>
+
+    <button type="submit">Kirim Aspirasi</button>
+  </form>
+
+  <div class="aspirasi-list">
+    <h2>Daftar Aspirasi Masyarakat Desa Rensing</h2>
+    <div id="listAspirasi"></div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Desa Rensing, Kecamatan Sakra Barat | Aspirasi Masyarakat</p>
+</footer>
+
+<script>
+  const form = document.getElementById('aspirasiForm');
+  const list = document.getElementById('listAspirasi');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const nama = document.getElementById('nama').value || 'Anonim';
+    const jenis = document.getElementById('jenis').value;
+    const isi = document.getElementById('isi').value;
+
+    if (isi.trim() === '') {
+      alert('Isi aspirasi tidak boleh kosong');
+      return;
+    }
+
+    const div = document.createElement('div');
+    div.className = 'aspirasi-item';
+    div.innerHTML = `<strong>${jenis}</strong><br><em>${nama}</em><p>${isi}</p>`;
+
+    list.prepend(div);
+
+    form.reset();
+  });
+</script>
+
+<script>
+  // Simulasi status aspirasi (versi desa)
+  // Status default: Menunggu
+</script>
+</body>
+</html>
